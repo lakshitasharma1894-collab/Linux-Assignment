@@ -1,0 +1,45 @@
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px 14px; background: #2f5d50; color: #1f2a44; font-family: Georgia, serif; }
+header, #lines, #track, main { max-width: 1000px; margin-left: auto; margin-right: auto; }
+header { margin-bottom: 18px; color: #fdf8e8; }
+h1 { margin: 0; font-size: 2.1rem; }
+header p { margin: 4px 0 0; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid #ff8f6b; outline-offset: 2px; }
+button:disabled { opacity: 0.4; cursor: default; }
+
+/* folder tabs, one per assignment */
+#lines { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 3px; padding: 0 14px; }
+#lines button { padding: 7px 12px; border: 0; border-radius: 10px 10px 0 0; background: #e9d9a8; color: #1f2a44; font-size: 0.8rem; }
+#lines button.active { background: #fffdf5; font-weight: 700; padding-bottom: 13px; }
+
+/* question numbers along the top of the page */
+#track { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 18px; background: #fffdf5; border-bottom: 2px dashed #c9bfa0; border-radius: 10px 10px 0 0; }
+#track button { min-width: 38px; padding: 5px 8px; border: 1px solid #c9bfa0; border-radius: 50px; background: none; color: #1f2a44; font-size: 0.8rem; }
+#track button.active { background: #c0392b; border-color: #c0392b; color: #fff; }
+
+/* two facing pages with ruled paper and a binding */
+main {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto;
+  column-gap: 64px; padding: 24px 30px; min-height: 420px; border-radius: 0 0 10px 10px;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 20px), #0002 50%, transparent calc(50% + 20px)),
+    repeating-linear-gradient(#fffdf5 0 27px, #d5e2ee 27px 28px);
+  box-shadow: 0 16px 30px #0006;
+}
+h2 { grid-area: 1 / 1; margin: 0 0 28px; font-size: 1.15rem; line-height: 28px; }
+#cmd-label { grid-area: 2 / 1; }
+#cmd { grid-area: 3 / 1; }
+#out-label { grid-area: 1 / 2; }
+#out { grid-area: 2 / 2 / 4 / 3; }
+.label { color: #c0392b; font-style: italic; line-height: 28px; }
+pre { margin: 0; align-self: start; max-width: 100%; max-height: 60vh; overflow: auto; font: 0.9rem/28px Consolas, "Courier New", monospace; }
+#cmd { color: #1d4ed8; }
+.ride { grid-area: 4 / 1 / 5 / 3; display: flex; justify-content: space-between; margin-top: 24px; }
+.ride button { padding: 8px 16px; border: 2px solid #1f2a44; border-radius: 6px; background: #fffdf5; color: #1f2a44; }
+
+/* phones: one page */
+@media (max-width: 700px) {
+  main { display: block; padding: 18px; background: repeating-linear-gradient(#fffdf5 0 27px, #d5e2ee 27px 28px); }
+  #out-label { margin-top: 28px; }
+}
